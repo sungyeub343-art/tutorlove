@@ -3,6 +3,7 @@ $utf8 = New-Object System.Text.UTF8Encoding($false)
 $subjects = [IO.File]::ReadAllText($Data, $utf8) | ConvertFrom-Json
 $tpl = [IO.File]::ReadAllText($Template, $utf8)
 $schools = [IO.File]::ReadAllText((Join-Path (Split-Path $Data) 'schools.json'), $utf8) | ConvertFrom-Json
+function JE([string]$s) { return $s.Replace('\','\\').Replace('"','\"').Replace('<','\u003c') }
 function Esc([string]$s) { return $s.Replace('&','&amp;').Replace('<','&lt;').Replace('>','&gt;').Replace('"','&quot;') }
 New-Item -ItemType Directory -Force $OutDir | Out-Null
 
@@ -33,6 +34,7 @@ foreach ($s in $subjects) {
     $open = ''; if ($i -eq 0) { $open = ' open' }; $i++
     '      <details' + $open + '><summary>' + (Esc $_.q) + '</summary><p>' + (Esc $_.a) + '</p></details>'
   }) -join "`n"
+  $ldfaq = ($s.faq | ForEach-Object { '{"@type":"Question","name":"' + (JE $_.q) + '","acceptedAnswer":{"@type":"Answer","text":"' + (JE $_.a) + '"}}' }) -join ','
   $same = @($subjects | Where-Object { $_.cat -eq $s.cat -and $_.slug -ne $s.slug })
   $rel = ($same | Select-Object -First 3 | ForEach-Object {
     '      <a class="rel" href="/subjects/' + $_.slug + '.html"><div class="ic">' + $_.icon + '</div><h4>' + (Esc $_.title) + '</h4><p>' + (Esc $_.card) + '</p></a>'
@@ -43,7 +45,7 @@ foreach ($s in $subjects) {
   $ga = ($schools.groupA | ForEach-Object { '      <li>' + (Esc $_) + '</li>' }) -join "`n"
   $gb = ($schools.groupB | ForEach-Object { '      <li>' + (Esc $_) + '</li>' }) -join "`n"
   $desc =(Esc $s.tagline) + ' ' + [char]0xBB34 + [char]0xB8CC + ' ' + [char]0xC0C1 + [char]0xB2F4 + ' 010-2928-3614'
-  $html = $tpl.Replace('{{TITLE}}', (Esc $s.title)).Replace('{{EN}}', (Esc $s.en)).Replace('{{ICON}}', $s.icon).Replace('{{CAT}}', (Esc $s.cat)).Replace('{{TAGLINE}}', (Esc $s.tagline)).Replace('{{INTRO}}', (Esc $s.intro)).Replace('{{FOR}}', $for).Replace('{{TOPICS}}', $topics).Replace('{{FAQ}}', $faq).Replace('{{RELATED}}', $rel).Replace('{{SLUG}}', $s.slug).Replace('{{DESC}}', $desc).Replace('{{SCHOOL_LEAD}}', $lead).Replace('{{GROUP_A}}', $ga).Replace('{{GROUP_B}}', $gb).Replace('{{GROUP_C}}', $gc).Replace('{{GROUP_D}}', $gd).Replace('{{OVS_C}}', $oc).Replace('{{OVS_D}}', $od).Replace('{{GROUP_E}}', $ge).Replace('{{GROUP_F}}', $gf).Replace('{{GROUP_G}}', $gg).Replace('{{GROUP_H}}', $gh).Replace('{{SP_E}}', $spE).Replace('{{SP_F}}', $spF).Replace('{{SP_G}}', $spG).Replace('{{SP_H}}', $spH)
+  $html = $tpl.Replace('{{TITLE}}', (Esc $s.title)).Replace('{{EN}}', (Esc $s.en)).Replace('{{ICON}}', $s.icon).Replace('{{CAT}}', (Esc $s.cat)).Replace('{{TAGLINE}}', (Esc $s.tagline)).Replace('{{INTRO}}', (Esc $s.intro)).Replace('{{FOR}}', $for).Replace('{{TOPICS}}', $topics).Replace('{{FAQ}}', $faq).Replace('{{RELATED}}', $rel).Replace('{{SLUG}}', $s.slug).Replace('{{TITLE_J}}', (JE $s.title)).Replace('{{TAGLINE_J}}', (JE $s.tagline)).Replace('{{LD_FAQ}}', $ldfaq).Replace('{{DESC}}', $desc).Replace('{{SCHOOL_LEAD}}', $lead).Replace('{{GROUP_A}}', $ga).Replace('{{GROUP_B}}', $gb).Replace('{{GROUP_C}}', $gc).Replace('{{GROUP_D}}', $gd).Replace('{{OVS_C}}', $oc).Replace('{{OVS_D}}', $od).Replace('{{GROUP_E}}', $ge).Replace('{{GROUP_F}}', $gf).Replace('{{GROUP_G}}', $gg).Replace('{{GROUP_H}}', $gh).Replace('{{SP_E}}', $spE).Replace('{{SP_F}}', $spF).Replace('{{SP_G}}', $spG).Replace('{{SP_H}}', $spH)
   [IO.File]::WriteAllText((Join-Path $OutDir ($s.slug + '.html')), $html, $utf8)
   "built " + $s.slug
 }

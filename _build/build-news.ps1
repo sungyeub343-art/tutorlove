@@ -21,7 +21,7 @@ $tpl = [regex]::Replace($tpl, '(?s)<!--CARD.*?CARD-->\r?\n', '')
 
 $items = ($news | ForEach-Object { Fill $itemTpl $_ }) -join "`n"
 $updated = $news[0].date.Replace('-', '.')
-$html = $tpl.Replace('{{ITEMS}}', $items).Replace('{{UPDATED}}', $updated)
+$html = $tpl.Replace('{{ITEMS}}', $items).Replace('{{UPDATED}}', $updated).Replace('{{UPDATED_ISO}}', $news[0].date)
 [IO.File]::WriteAllText((Join-Path $Root 'news.html'), $html, $utf8)
 
 # homepage: latest 3 cards between markers
@@ -39,5 +39,12 @@ if ($sm -notmatch 'news\.html') {
 } else {
   $sm = [regex]::Replace($sm, '(news\.html</loc><lastmod>)[0-9-]+', ('${1}' + $news[0].date))
 }
+# homepage shows the latest news cards, so its lastmod follows the newest item
+$hm = [regex]::Match($sm, '<loc>https://tutorlove\.co\.kr/</loc><lastmod>([0-9-]+)')
+if ($hm.Success -and $news[0].date -gt $hm.Groups[1].Value) {
+  $sm = [regex]::Replace($sm, '(<loc>https://tutorlove\.co\.kr/</loc><lastmod>)[0-9-]+', ('${1}' + $news[0].date))
+}
 [IO.File]::WriteAllText($smPath, $sm, $utf8)
 "news items: " + $news.Count + " / latest: " + $updated
+# JSON-LD for guides + rss.xml
+& (Join-Path $build 'build-seo.ps1') -Root $Root
