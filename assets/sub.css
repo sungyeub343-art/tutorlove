@@ -167,3 +167,6 @@ footer .logo{color:#fff}
 .guide-item h2{font-size:20px;color:var(--navy);line-height:1.45;margin-bottom:6px}
 .guide-item p{color:var(--muted);font-size:15px}
 .guide-item .more{display:inline-block;margin-top:10px;font-weight:700;color:var(--rose);font-size:14px}
+
+.article p a,.article li a{color:var(--rose);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.article .toc a{color:inherit;font-weight:inherit;text-decoration:none}

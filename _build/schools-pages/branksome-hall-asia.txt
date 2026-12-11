@@ -1,0 +1,40 @@
+slug: branksome-hall-asia
+title: 브랭섬홀 아시아(BHA) 과외 | IB MYP · DP 1:1 온라인 수업 - 튜터러브
+desc: 브랭섬홀 아시아 학생을 위한 IB MYP · DP 1:1 Zoom 과외. 평가 기준과 과목별 준비법을 안내합니다.
+ogtitle: 브랭섬홀 아시아(BHA) 과외 | IB MYP · DP 1:1 온라인 수업 - 튜터러브
+ogdesc: 브랭섬홀 아시아 학생을 위한 IB MYP · DP 1:1 Zoom 과외. 평가 기준과 과목별 준비법을 안내합니다.
+crumb: 브랭섬홀 아시아
+icon: 🍁
+chip: 학교별 과외
+h1: 브랭섬홀 아시아<br>1:1 온라인 과외
+en: Branksome Hall Asia (BHA)
+tagline: 초등부터 고등까지 IB로 이어지는 브랭섬홀 아시아. MYP의 평가 기준을 이해하고 DP를 미리 준비하는 방법을 정리했습니다.
+cta_t: 브랭섬홀 아시아 과외, 무료로 상담받아 보세요
+cta_l: 학년과 과목, 요즘 어려워하는 단원을 알려 주시면 수업 방향을 함께 정리해 드립니다. 연중무휴 상담합니다.
+===ARTICLE===
+      <h2 id="s1">브랭섬홀 아시아 교육과정 한눈에 보기</h2>
+      <div class="tbl-wrap"><table>
+        <tr><th>구분</th><th>내용</th></tr>
+        <tr><td><b>교육 방식</b></td><td>캐나다 브랭섬홀의 자매학교, IB 월드스쿨</td></tr>
+        <tr><td><b>과정</b></td><td>PYP(초등) → MYP(중등) → DP(고등) 세 과정을 모두 운영</td></tr>
+        <tr><td><b>남녀 구성</b></td><td>여학교로 시작해 남학생도 받는 학교로 바뀌었습니다.</td></tr>
+        <tr><td><b>기숙</b></td><td>2026~27학년도 기준 여학생 6~12학년, 남학생 6~10학년</td></tr>
+      </table></div>
+      <h2 id="s2">MYP 성적표, 왜 이해하기 어려울까?</h2>
+      <p>MYP는 시험 점수를 평균 내지 않습니다. 과목마다 네 가지 기준(Criterion A~D)을 각각 0~8점으로 평가하고, 네 점수를 더한 값으로 최종 1~7등급이 정해집니다. 시험은 잘 봤는데 등급이 낮다면, 보고서나 설명하기처럼 다른 기준에서 점수를 놓쳤을 가능성이 큽니다.</p>
+      <div class="callout"><b>💡 먼저 볼 것은 '어느 기준이 낮은가'</b><p>예를 들어 수학은 지식(A), 패턴 탐구(B), 의사소통(C), 실생활 적용(D)으로 나뉩니다. 문제를 더 푸는 것으로는 B와 C 점수가 잘 오르지 않습니다. 과제 설명서의 채점표를 읽는 것부터 시작해야 합니다.</p></div>
+      <h2 id="s3">학년별로 준비할 것</h2>
+      <ul>
+        <li><strong>초등(PYP)</strong>: 영어 독서와 글쓰기 습관, 수학 개념을 영어로 설명하는 연습</li>
+        <li><strong>중등(MYP)</strong>: 채점 기준에 맞춘 과제 작성, 마지막 해의 개인 프로젝트(Personal Project) 계획 세우기</li>
+        <li><strong>DP 직전</strong>: 여섯 과목과 HL · SL 선택. 이공계는 수학 AA와 과학 HL이 필요한지 먼저 확인</li>
+        <li><strong>고등(DP)</strong>: <a href="/subjects/ib.html">과목별 시험</a>, IA, <a href="/subjects/tok-ee.html">TOK · EE</a> 일정 관리</li>
+      </ul>
+      <p>과제는 학생이 직접 쓰도록 돕고, 대필은 하지 않습니다.</p>
+      <h2 id="s4">MYP에서 DP로: 기초를 메우는 방학</h2>
+      <p>MYP는 탐구 중심이라 계산과 개념 반복이 부족한 채로 DP에 들어가는 학생이 많습니다. DP 시작 전 방학에 함수 · 대수, 화학 계산, 물리 단위처럼 기본이 되는 단원을 점검해 두면 첫 학기가 훨씬 수월합니다.</p>
+      <p class="disc">※ 튜터러브는 개인 과외 서비스로, 이 학교와 제휴하거나 공식 협력하는 관계가 아닙니다. 학교 정보는 2026년 12월에 공개 자료를 확인해 정리했으며, 교육과정 · 입학 전형 · 기숙사 운영은 바뀔 수 있으니 반드시 학교 공식 안내를 확인해 주세요.</p>
+===RELATED===
+      <a class="rel" href="/subjects/ib.html"><div class="ic">🌐</div><h4>IB 과외</h4><p>MYP · DP 과목 지도</p></a>
+      <a class="rel" href="/subjects/tok-ee.html"><div class="ic">🧠</div><h4>TOK · EE 과외</h4><p>지식론과 소논문</p></a>
+      <a class="rel" href="/guide/ib-ap-alevel.html"><div class="ic">📊</div><h4>IB · AP · A-Level 비교</h4><p>과정별 차이 정리</p></a>
