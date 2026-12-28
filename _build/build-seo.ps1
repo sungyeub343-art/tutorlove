@@ -56,16 +56,18 @@ foreach ($f in Get-ChildItem (Join-Path $Root 'guide') -Filter *.html) {
   [IO.File]::WriteAllText($f.FullName, (Set-Block $html $block), $utf8)
 }
 
-# ---- school pages
-foreach ($f in Get-ChildItem (Join-Path $Root 'schools') -Filter *.html) {
+# ---- school + program pages
+foreach ($dir in @('schools', 'programs')) { if (-not (Test-Path (Join-Path $Root $dir))) { continue }
+foreach ($f in Get-ChildItem (Join-Path $Root $dir) -Filter *.html) {
   $html = [IO.File]::ReadAllText($f.FullName, $utf8)
   $meta = Get-Meta $html
-  $url = "$site/schools/" + $f.Name
+  $url = "$site/$dir/" + $f.Name
   $svc = '{"@type":"Service","name":"' + (J $meta.title) + '","serviceType":"1:1 온라인 과외 (Zoom)","description":"' + (J $meta.desc) + '","url":"' + $url + '","areaServed":"KR","provider":{"@type":"EducationalOrganization","name":"' + $brand + '","url":"' + $site + '/"}}'
   $ld = '{"@context":"https://schema.org","@graph":[' + $svc + ',' + (Crumbs @(@('홈', "$site/"), @($meta.title, $url))) + ']}'
   $block = "<!--SEO:START-->`n" + $rssLink + "`n<script type=""application/ld+json"">" + $ld + "</script>`n<!--SEO:END-->"
   [IO.File]::WriteAllText($f.FullName, (Set-Block $html $block), $utf8)
-  [void]$items.Add(@{ title = $meta.title; desc = $meta.desc; url = $url; date = $lastmod[$url]; cat = '학교별 과외' })
+  [void]$items.Add(@{ title = $meta.title; desc = $meta.desc; url = $url; date = $lastmod[$url]; cat = $(if ($dir -eq 'programs') { '프로그램' } else { '학교별 과외' }) })
+}
 }
 
 # ---- subject pages (JSON-LD lives in _build/template.html; only feed items here)

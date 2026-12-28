@@ -114,6 +114,7 @@
   .programs h2.title{color:#fff}.programs p.lead{color:rgba(255,255,255,.75)}
   .prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
   .prog{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:32px}
+  a.prog{display:flex;flex-direction:column;transition:.2s}a.prog:hover{border-color:var(--rose);transform:translateY(-4px);background:rgba(255,255,255,.1)}a.prog ul{flex:1}.prog-more{display:inline-block;margin-top:22px;font-weight:700;color:var(--gold)}
   .prog .num{font-size:14px;font-weight:900;color:var(--gold);margin-bottom:10px}
   .prog h3{font-size:22px;margin-bottom:12px}
   .prog p{opacity:.8;margin-bottom:18px;font-size:15px}
@@ -470,7 +471,7 @@
       <p class="lead">입학 전 · 재학 중 · 진학 준비, 아이의 지금 단계에 맞춰 시작하세요.</p>
     </div>
     <div class="prog-grid">
-      <div class="prog">
+      <a class="prog" href="programs/admissions.html">
         <div class="num">PROGRAM 01</div>
         <h3>입시 대비 과외</h3>
         <p>국제중 · 국제고 · 외고 · 과학고 · 외국인학교 입학을 목표로 하는 학생</p>
@@ -480,8 +481,9 @@
           <li>모의 면접 (국문 · 영문)</li>
           <li>입학시험 · 영재 테스트 대비</li>
         </ul>
-      </div>
-      <div class="prog">
+        <span class="prog-more">자세히 보기 →</span>
+      </a>
+      <a class="prog" href="programs/school-grades.html">
         <div class="num">PROGRAM 02</div>
         <h3>내신 · 커리큘럼 관리</h3>
         <p>이미 재학 중이며 학교 수업과 성적 관리가 필요한 학생</p>
@@ -491,8 +493,9 @@
           <li>중간 · 기말 / Unit Test 대비</li>
           <li>IB IA · EE · TOK 코칭</li>
         </ul>
-      </div>
-      <div class="prog">
+        <span class="prog-more">자세히 보기 →</span>
+      </a>
+      <a class="prog" href="programs/college-prep.html">
         <div class="num">PROGRAM 03</div>
         <h3>진학 · 시험 준비</h3>
         <p>국내 명문대 · 해외 대학 진학을 준비하는 학생</p>
@@ -502,7 +505,8 @@
           <li>해외 대학 에세이 첨삭</li>
           <li>국내 수시 학생부 · 탐구 설계</li>
         </ul>
-      </div>
+        <span class="prog-more">자세히 보기 →</span>
+      </a>
     </div>
   </div>
 </section>
