@@ -66,8 +66,9 @@
   .burger{display:none;background:none;border:0;font-size:26px;cursor:pointer;color:var(--navy)}
 
   /* Hero */
-  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 60%,#2b4a8a 100%);color:#fff;padding:90px 0 110px;position:relative;overflow:hidden}
-  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(232,93,117,.35),transparent 70%)}
+  .hero{background:linear-gradient(90deg,rgba(14,25,50,.88) 0%,rgba(20,33,61,.72) 45%,rgba(20,33,61,.30) 100%),url(assets/hero-campus.jpg) center 40%/cover no-repeat,var(--navy);color:#fff;padding:90px 0 110px;position:relative;overflow:hidden}
+  .hero h1,.hero p,.hero ul,.hero .badge{text-shadow:0 2px 12px rgba(0,0,0,.35)}
+  @media(max-width:960px){.hero{background:linear-gradient(180deg,rgba(14,25,50,.82),rgba(20,33,61,.74)),url(assets/hero-campus.jpg) center/cover no-repeat,var(--navy)}}
   .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;position:relative;z-index:1}
   .badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:7px 16px;border-radius:999px;font-size:14px;margin-bottom:22px}
   .hero h1{font-size:clamp(32px,5vw,54px);font-weight:900;line-height:1.25;margin-bottom:20px}
