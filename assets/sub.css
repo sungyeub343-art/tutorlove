@@ -175,3 +175,4 @@ footer .logo{color:#fff}
 .hero-photo h1,.hero-photo p,.hero-photo .crumb{text-shadow:0 2px 12px rgba(0,0,0,.4)}
 .hero-news{--hero-img:url(/assets/news-hero.jpg)}
 @media(max-width:960px){.hero-photo{background:linear-gradient(180deg,rgba(14,25,50,.82),rgba(20,33,61,.74)),var(--hero-img) center/cover no-repeat,var(--navy)}}
+.hero-guide{--hero-img:url(/assets/guide-hero.jpg)}
