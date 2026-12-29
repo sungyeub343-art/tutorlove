@@ -170,3 +170,8 @@ footer .logo{color:#fff}
 
 .article p a,.article li a{color:var(--rose);font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .article .toc a{color:inherit;font-weight:inherit;text-decoration:none}
+.hero-photo{background:linear-gradient(90deg,rgba(14,25,50,.88) 0%,rgba(20,33,61,.70) 50%,rgba(20,33,61,.30) 100%),var(--hero-img) center 45%/cover no-repeat,var(--navy)}
+.hero-photo::after{display:none}
+.hero-photo h1,.hero-photo p,.hero-photo .crumb{text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.hero-news{--hero-img:url(/assets/news-hero.jpg)}
+@media(max-width:960px){.hero-photo{background:linear-gradient(180deg,rgba(14,25,50,.82),rgba(20,33,61,.74)),var(--hero-img) center/cover no-repeat,var(--navy)}}
