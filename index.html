@@ -731,8 +731,9 @@
         <p style="margin-top:12px">국제학교 · 외국인학교 · 특목고 학생을 위한<br>1:1 맞춤 과외 튜터러브</p>
       </div>
       <div><h5>학교별 과외</h5><ul>
-        <li><a href="#schools">국제학교 · 외국인학교</a></li><li><a href="#schools">국제중 · 국제고</a></li>
-        <li><a href="#schools">외국어고</a></li><li><a href="#schools">과학고 · 영재학교</a></li></ul></div>
+        <li><a href="#schools" data-open="intl">국제학교 · 외국인학교</a></li><li><a href="#schools" data-open="imid">국제중 · 국제고</a></li>
+        <li><a href="#schools" data-open="flhs">외국어고</a></li><li><a href="#schools" data-open="sci">과학고 · 영재학교</a></li>
+        <li><a href="#schools" data-open="meister">마이스터고</a></li></ul></div>
       <div class="foot-subj"><h5>과목 · 시험</h5><ul>
         <li><a href="subjects/ib.html">IB (DP · MYP)</a></li><li><a href="subjects/ap.html">AP</a></li><li><a href="subjects/igcse-alevel.html">IGCSE · A-Level</a></li><li><a href="subjects/sat-act.html">SAT · ACT</a></li><li><a href="subjects/toefl-ielts.html">TOEFL · IELTS</a></li><li><a href="subjects/english-essay.html">영어 에세이</a></li><li><a href="subjects/second-language.html">제2외국어</a></li><li><a href="subjects/english-interview.html">영어 면접 · 토론</a></li><li><a href="subjects/math.html">수학 내신 · 심화</a></li><li><a href="subjects/olympiad.html">올림피아드</a></li><li><a href="subjects/science.html">물리 · 화학 · 생명</a></li><li><a href="subjects/coding.html">정보 · 코딩</a></li><li><a href="subjects/economics.html">경제학</a></li><li><a href="subjects/business.html">경영학</a></li><li><a href="subjects/psychology.html">심리학</a></li><li><a href="subjects/computer-science.html">컴퓨터과학</a></li><li><a href="subjects/english-literature.html">영미문학</a></li><li><a href="subjects/history.html">역사</a></li><li><a href="subjects/environmental-science.html">지리 · 환경과학</a></li><li><a href="subjects/tok-ee.html">TOK · EE</a></li><li><a href="subjects/returnee-korean.html">귀국자녀 국어</a></li><li><a href="subjects/special-admission.html">재외국민 특례 입시</a></li><li><a href="subjects/ssat-isee.html">SSAT · ISEE</a></li><li><a href="subjects/college-application.html">해외 대학 원서</a></li><li><a href="subjects/self-intro.html">자기소개서</a></li><li><a href="subjects/interview.html">면접 대비</a></li><li><a href="subjects/foreign-school-admission.html">외국인학교 입학</a></li><li><a href="subjects/roadmap.html">진학 로드맵</a></li></ul></div>
       <div><h5>고객센터</h5><ul>
@@ -766,6 +767,9 @@
       tab.classList.add('active');
       document.getElementById('p-'+tab.dataset.t).classList.add('active');
     });
+  });
+  document.querySelectorAll('[data-open]').forEach(a=>{
+    a.addEventListener('click',()=>{const t=document.querySelector('.tab[data-t="'+a.dataset.open+'"]');if(t)t.click();});
   });</script>
 <script src="/assets/kakao.js" defer></script>
 </body>
