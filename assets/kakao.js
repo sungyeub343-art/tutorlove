@@ -1,3 +1,13 @@
+// 방문 통계 (site-stats)
+(function () {
+  try {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://site-stats.verdi54321.workers.dev/v.js';
+    document.head.appendChild(s);
+  } catch (e) {}
+})();
+
 /* 카카오톡 상담 버튼
  * - LINK 가 비어 있으면: 버튼 클릭 시 ID 를 복사하고 친구 추가 안내 창을 띄웁니다.
  * - 카카오톡 채널(https://pf.kakao.com/_xxxx/chat) 또는 오픈채팅(https://open.kakao.com/o/xxxx)
